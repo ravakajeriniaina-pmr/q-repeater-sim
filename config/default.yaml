@@ -1,0 +1,29 @@
+# Default configuration for the quantum repeater cut-off optimization simulation.
+# All parameters can be overridden by passing a custom YAML file to run.py.
+
+# ------------------------------------------------------------------
+# Physical model parameters
+# ------------------------------------------------------------------
+p_gen: 0.2        # Elementary-link generation success probability per time slot
+p_swap: 0.8       # Entanglement-swapping success probability
+cutoff: 8         # Memory cut-off: links older than this many steps are discarded
+max_steps: 500    # Maximum time steps per episode before timeout
+
+# ------------------------------------------------------------------
+# Monte Carlo control hyper-parameters
+# ------------------------------------------------------------------
+gamma: 0.99       # Discount factor
+alpha: 0.02       # Learning rate (step-size for Q-value updates)
+epsilon: 0.10     # Epsilon for epsilon-greedy exploration
+train_episodes: 20000   # Number of training episodes
+eval_episodes: 3000     # Number of evaluation episodes (after training)
+
+# ------------------------------------------------------------------
+# Cut-off sweep (experiments/reproduce_results.py)
+# ------------------------------------------------------------------
+sweep_cutoffs: [2, 4, 6, 8, 10, 12, 15]
+
+# ------------------------------------------------------------------
+# Reproducibility
+# ------------------------------------------------------------------
+seed: 42          # Random seed (set to null to disable deterministic seeding)
